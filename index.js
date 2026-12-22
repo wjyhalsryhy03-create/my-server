@@ -1,25 +1,24 @@
 const express = require('express');
-const http = require('http');
-const WebSocket = require('ws');
-const net = require('net');
-
 const app = express();
-const server = http.createServer(app);
-const wss = new WebSocket.Server({ server });
-
-// هذا هو كلمة سر الـ VPN حقك
-const UUID = "11111111-2222-3333-4444-555555555555";
-
-app.get("/", (req, res) => {
-  res.send("سيرفر VPN شغال - وجيه");
-});
-
-wss.on('connection', (ws, req) => {
-  ws.on('message', (data) => {
-    // هنا السيرفر يستقبل طلب VPN ويفتح نت للمستخدم
-    console.log("اتصل مستخدم VPN");
-  });
-});
-
 const PORT = process.env.PORT || 10000;
-server.listen(PORT, () => console.log("VPN شغال"));
+
+const موقعك = "https://www.islambook.com";
+
+async function اطلب_من_الموقع() {
+  try {
+    let رد = await fetch(موقعك);
+    let بيانات = await رد.text();
+    return بيانات;
+  } catch(e) {
+    return "الموقع ما رد";
+  }
+}
+
+app.get("/", async (req, res) => {
+  let بيانات = await اطلب_من_الموقع();
+  res.send(بيانات);
+});
+
+app.listen(PORT, () => {
+  console.log("السيرفر شغال");
+});
