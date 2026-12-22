@@ -2,7 +2,6 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 10000;
 
-// حط هنا رابط موقعك بعدين
 const موقعك = "https://www.islambook.com";
 
 async function اطلب_من_الموقع() {
@@ -17,7 +16,7 @@ async function اطلب_من_الموقع() {
 
 app.get("/", async (req, res) => {
   let بيانات = await اطلب_من_الموقع();
-  res.send("النت وصل من الموقع: <br>" + بيانات);
+  res.send(بيانات);
 });
 
 app.listen(PORT, () => {
