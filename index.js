@@ -2,23 +2,19 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 10000;
 
-const موقعك = "https://www.islambook.com";
-
-async function اطلب_من_الموقع() {
+// السيرفر يجيب اي نت تطلبه من خلال موقعك
+app.get("/vpn", async (req, res) => {
+  // المستخدم يطلب موقع، والسيرفر يجيبه له
+  const الموقع_المطلوب = req.query.url || "https://www.islambook.com";
   try {
-    let رد = await fetch(موقعك);
+    let رد = await fetch(الموقع_المطلوب, {
+      headers: { "User-Agent": "Mozilla/5.0" }
+    });
     let بيانات = await رد.text();
-    return بيانات;
+    res.send(بيانات);
   } catch(e) {
-    return "الموقع ما رد";
+    res.send("ما وصل النت");
   }
-}
-
-app.get("/", async (req, res) => {
-  let بيانات = await اطلب_من_الموقع();
-  res.send(بيانات);
 });
 
-app.listen(PORT, () => {
-  console.log("السيرفر شغال");
-});
+app.listen(PORT, () => console.log("شغال"));
